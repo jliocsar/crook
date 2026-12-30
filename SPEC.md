@@ -77,7 +77,7 @@ Claude integration
 ### 3.2 Claude Code
 
 - Transcripts: `~/.claude/projects/<cwd-slug>/<session-id>.jsonl` (or under `CLAUDE_CONFIG_DIR`). Append-only JSONL: user turns, assistant messages, tool_use / tool_result blocks.
-- Many panes share one cwd (laptop has ~8 Claude panes in `hapana-gcp`), so "newest jsonl in the cwd dir" is ambiguous. Need the session id from `agent_session`.
+- Many panes share one cwd (laptop has ~8 Claude panes in `acme-gcp`), so "newest jsonl in the cwd dir" is ambiguous. Need the session id from `agent_session`.
 - Hooks (`SessionStart`, `PreToolUse`, `Notification`, `Stop`, …) can feed structured events. Possible source for structured approval requests instead of screen parsing. **Spike S5** (confirm which hook gives the pending permission payload).
 - Heuristic worth testing: when Herdr says `blocked`, the last `tool_use` in the transcript without a matching `tool_result` is what's being asked.
 - Transcript behaviour crook relies on (S7, see 10.1): no file before the first prompt, appends land in 4096-byte pieces, `/clear` starts a new session and file at once, `/compact` appends to the same file, subagents write `<session>/subagents/agent-<id>.jsonl` with a `.meta.json` beside it.
